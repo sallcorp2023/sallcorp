@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SALLCORP — Plateforme Événement</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <style>
+        :root {
+            --orange: #F97316;
+            --dark-bg: #0F0F0F;
+            --black: #000000;
+            --light-text: #FFFFFF;
+            --gray-text: #9CA3AF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--black);
+            color: var(--light-text);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        header {
+            background-color: var(--dark-bg);
+            border-bottom: 4px solid var(--orange);
+            padding: 20px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-placeholder {
+            width: 56px;
+            height: 56px;
+            background-color: var(--orange);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--black);
+            font-weight: bold;
+        }
+
+        .header-text h1 {
+            color: var(--orange);
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .header-text p {
+            color: var(--gray-text);
+            font-size: 14px;
+        }
+
+        button {
+            background-color: var(--orange);
+            color: var(--black);
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: opacity 0.3s;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        button.secondary {
+            background-color: transparent;
+            border: 1px solid var(--orange);
+            color: var(--orange);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        main {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        @media (min-width: 1024px) {
+            main {
+                grid-template-columns: 1fr 2fr;
+            }
+        }
+
+        section {
+            background-color: var(--dark-bg);
+            border: 1px solid var(--orange);
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        h2 {
+            color: var(--orange);
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid #555;
+            background-color: #222;
+            color: var(--light-text);
+        }
+
+        .form-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .badge-preview {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .badge-preview {
+                flex-direction: row;
+            }
+        }
+
+        .badge {
+            width: 256px;
+            height: 384px;
+            background-color: var(--black);
+            border-radius: 12px;
+            padding: 16px;
+            border: 2px solid var(--orange);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .badge-header {
+            width: 100%;
+            text-align: center;
+        }
+
+        .badge-logo {
+            width: 48px;
+            height: 48px;
+            background-color: var(--orange);
+            border-radius: 6px;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--black);
+            font-weight: bold;
+        }
+
+        .badge-company {
+            font-size: 12px;
+            color: var(--orange);
+            text-transform: uppercase;
+        }
+
+        .badge-name {
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 16px;
+        }
+
+        .badge-company-name {
+            font-size: 14px;
+            color: var(--gray-text);
+            margin-top: 5px;
+        }
+
+        .badge-role {
+            font-size: 12px;
+            color: var(--orange);
+            margin-top: 5px;
+            text-transform: uppercase;
+        }
+
+        .badge-qr {
+            background-color: rgb(255, 255, 255);
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 140px;
+            height: 140px;
+        }
+
+        .badge-qr canvas {
+            width: 120px !important;
+            height: 120px !important;
+        }
+
+        .badge-id {
+            font-size: 12px;
+            color: var(--gray-text);
+        }
+
+        .badge-footer {
+            width: 100%;
+            text-align: center;
+            font-size: 12px;
+            color: var(--gray-text);
+        }
+
+        .badge-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 100px;
+        }
+
+        footer {
+            background-color: var(--dark-bg);
+            border-top: 4px solid var(--orange);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 14px;
+            color: var(--gray-text);
+        }
+
+        /* Styles pour la vue admin */
+        .admin-view {
+            display: none;
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            margin-top: 15px;
+        }
+
+        .admin-table th {
+            background-color: rgba(249, 115, 22, 0.2);
+            color: var(--orange);
+            text-align: left;
+            padding: 10px;
+        }
+
+        .admin-table td {
+            padding: 10px;
+            border-bottom: 1px solid #333;
+        }
+
+        .admin-table tr:hover {
+            background-color: #1A1A1A;
+        }
+
+        .delete-btn {
+            background-color: #DC2626;
+            color: white;
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+
+        .export-btn {
+            margin-top: 15px;
+        }
+
+        .no-participants {
+            text-align: center;
+            padding: 20px;
+            color: var(--gray-text);
+        }
+    </style>
+</head>
+<body>
+    <!-- Vue principale -->
+    <div id="mainView">
+        <header>
+            <div class="logo-container">
+                <div class="logo-placeholder">SC</div>
+                <div class="header-text">
+                    <h1>SALLCORP — Plateforme Événement</h1>
+                    <p>Inscription & Génération de badges</p>
+                </div>
+            </div>
+            <button id="adminBtn">Admin</button>
+        </header>
+
+        <main>
+            <section>
+                <h2>Inscription / Générer un badge</h2>
+                <form id="registrationForm">
+                    <div class="form-group">
+                        <label for="nom">Nom</label>
+                        <input type="text" id="nom" name="nom" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="prenom">Prénom</label>
+                        <input type="text" id="prenom" name="prenom" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="entreprise">Entreprise</label>
+                        <input type="text" id="entreprise" name="entreprise">
+                    </div>
+                    <div class="form-group">
+                        <label for="role">Je suis</label>
+                        <select id="role" name="role">
+                            <option value="participant">Participant</option>
+                            <option value="exposant">Exposant</option>
+                        </select>
+                    </div>
+                    <div class="form-buttons">
+                        <button type="submit">Générer le badge</button>
+                        <button type="button" id="resetBtn" class="secondary">Réinitialiser</button>
+                    </div>
+                </form>
+            </section>
+
+            <section>
+                <h2>Aperçu du badge</h2>
+                <div class="badge-preview">
+                    <div class="badge" id="badgeElement">
+                        <div class="badge-header">
+                            <img src="sallcorp/img/logo" alt="logo" class="logo-image">
+                            <div class="badge-company">SALLCORP</div>
+                            <div class="badge-name" id="badgeName">NOM PRENOM</div>
+                            <div class="badge-company-name" id="badgeCompany">ENTREPRISE</div>
+                            <div class="badge-role" id="badgeRole"></div>
+                        </div>
+                        <div class="badge-qr-container">
+                            <div class="badge-qr" id="qrCode">
+                                <!-- QR Code sera généré ici -->
+                            </div>
+                            <div class="badge-id" id="badgeId">ID: SC-XXXX</div>
+                        </div>
+                        <div class="badge-footer">SALLCORP EVENT</div>
+                    </div>
+                    <div class="badge-actions">
+                        <button id="downloadBtn" disabled>Télécharger le badge</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div>© <span id="currentYear"></span> SALLCORP</div>
+        </footer>
+    </div>
+
+    <!-- Vue admin -->
+    <div id="adminView" class="admin-view">
+        <header>
+            <h1>SALLCORP — Administration</h1>
+            <button id="backBtn">Retour</button>
+        </header>
+
+        <main>
+            <section>
+                <h2>Liste des participants</h2>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nom</th>
+                            <th>Prénom</th>
+                            <th>Entreprise</th>
+                            <th>Rôle</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="participantsTable">
+                        <!-- Les participants seront ajoutés ici dynamiquement -->
+                    </tbody>
+                </table>
+                <div id="noParticipants" class="no-participants">Aucun participant</div>
+                <button id="exportBtn" class="export-btn">Exporter CSV</button>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Initialisation de la base de données SQLite
+        let db;
+        
+        // Initialisation de l'application
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mettre à jour l'année en cours
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+            
+            // Initialiser SQL.js
+            initDatabase();
+            
+            // Événements
+            document.getElementById('registrationForm').addEventListener('submit', handleSubmit);
+            document.getElementById('resetBtn').addEventListener('click', resetForm);
+            document.getElementById('adminBtn').addEventListener('click', showAdminView);
+            document.getElementById('backBtn').addEventListener('click', showMainView);
+            document.getElementById('downloadBtn').addEventListener('click', downloadBadge);
+            document.getElementById('exportBtn').addEventListener('click', exportToCSV);
+            
+            // Charger les participants
+            loadParticipants();
+        });
+
+        // Initialiser la base de données
+        function initDatabase() {
+            // Dans un environnement réel, nous utiliserions SQL.js avec WebAssembly
+            // Pour cette démo, nous utiliserons localStorage pour simuler une base de données
+            
+            // Vérifier si la base existe déjà
+            if (!localStorage.getItem('sallcorp_participants')) {
+                localStorage.setItem('sallcorp_participants', JSON.stringify([]));
+            }
+        }
+
+        // Gérer la soumission du formulaire
+        function handleSubmit(e) {
+            e.preventDefault();
+            
+            const nom = document.getElementById('nom').value;
+            const prenom = document.getElementById('prenom').value;
+            const entreprise = document.getElementById('entreprise').value;
+            const role = document.getElementById('role').value;
+            
+            if (!nom || !prenom) {
+                alert("Veuillez saisir le nom et le prénom.");
+                return;
+            }
+            
+            // Générer un ID unique
+            const id = generateParticipantNumber();
+            
+            // Créer l'objet participant
+            const participant = {
+                id: id,
+                nom: nom,
+                prenom: prenom,
+                entreprise: entreprise,
+                role: role,
+                date: new Date().toISOString()
+            };
+            
+            // Sauvegarder dans la base de données simulée
+            saveParticipant(participant);
+            
+            // Mettre à jour l'aperçu du badge
+            updateBadgePreview(participant);
+            
+            // Réinitialiser le formulaire
+            resetForm();
+            
+            // Activer le bouton de téléchargement
+            document.getElementById('downloadBtn').disabled = false;
+        }
+
+        // Générer un numéro de participant unique
+        function generateParticipantNumber() {
+            const now = new Date();
+            const pad = (n, z = 2) => ("0" + n).slice(-z);
+            const ts =
+                now.getFullYear().toString() +
+                pad(now.getMonth() + 1) +
+                pad(now.getDate()) +
+                "-" +
+                pad(now.getHours()) +
+                pad(now.getMinutes()) +
+                pad(now.getSeconds());
+            const random = Math.floor(1000 + Math.random() * 9000);
+            return `SALL-${ts}-${random}`;
+        }
+
+        // Sauvegarder un participant
+        function saveParticipant(participant) {
+            const participants = JSON.parse(localStorage.getItem('sallcorp_participants'));
+            participants.unshift(participant); // Ajouter au début
+            localStorage.setItem('sallcorp_participants', JSON.stringify(participants));
+            
+            // Mettre à jour l'affichage si nous sommes en mode admin
+            if (document.getElementById('adminView').style.display === 'block') {
+                loadParticipants();
+            }
+        }
+
+        // Mettre à jour l'aperçu du badge
+        function updateBadgePreview(participant) {
+            document.getElementById('badgeName').textContent = `${participant.nom} ${participant.prenom}`;
+            document.getElementById('badgeCompany').textContent = participant.entreprise;
+            document.getElementById('badgeId').textContent = `ID: ${participant.id}`;
+            
+            // Mettre à jour le rôle
+            const roleText = participant.role === 'exposant' ? 'EXPOSANT' : 'PARTICIPANT';
+            document.getElementById('badgeRole').textContent = roleText;
+            
+            // Générer le QR code
+            const qrContainer = document.getElementById('qrCode');
+            qrContainer.innerHTML = '';
+            
+            // Utiliser QRCode de la bibliothèque qrcodejs
+            try {
+                new QRCode(qrContainer, {
+                    text: participant.id,
+                    width: 120,
+                    height: 120,
+                    colorDark: "#000000",
+                    colorLight: "#ffffff",
+                    correctLevel: QRCode.CorrectLevel.H
+                });
+            } catch (error) {
+                console.error('Erreur génération QR Code:', error);
+                // Créer un fallback visuel
+                const fallback = document.createElement('div');
+                fallback.style.width = '120px';
+                fallback.style.height = '120px';
+                fallback.style.backgroundColor = '#ffffff';
+                fallback.style.display = 'flex';
+                fallback.style.alignItems = 'center';
+                fallback.style.justifyContent = 'center';
+                fallback.style.fontSize = '12px';
+                fallback.style.color = '#000000';
+                fallback.textContent = 'QR Code';
+                qrContainer.appendChild(fallback);
+            }
+            
+            // Stocker le dernier badge pour le téléchargement
+            window.lastBadge = participant;
+        }
+
+        // Réinitialiser le formulaire
+        function resetForm() {
+            document.getElementById('registrationForm').reset();
+        }
+
+        // Afficher la vue admin
+        function showAdminView() {
+            document.getElementById('mainView').style.display = 'none';
+            document.getElementById('adminView').style.display = 'block';
+            loadParticipants();
+        }
+
+        // Afficher la vue principale
+        function showMainView() {
+            document.getElementById('adminView').style.display = 'none';
+            document.getElementById('mainView').style.display = 'block';
+        }
+
+        // Charger les participants pour la vue admin
+        function loadParticipants() {
+            const participants = JSON.parse(localStorage.getItem('sallcorp_participants'));
+            const tableBody = document.getElementById('participantsTable');
+            const noParticipants = document.getElementById('noParticipants');
+            
+            tableBody.innerHTML = '';
+            
+            if (participants.length === 0) {
+                noParticipants.style.display = 'block';
+                return;
+            }
+            
+            noParticipants.style.display = 'none';
+            
+            participants.forEach(participant => {
+                const row = document.createElement('tr');
+                
+                // ID
+                const idCell = document.createElement('td');
+                idCell.textContent = participant.id;
+                idCell.style.color = 'var(--gray-text)';
+                row.appendChild(idCell);
+                
+                // Nom
+                const nomCell = document.createElement('td');
+                nomCell.textContent = participant.nom;
+                row.appendChild(nomCell);
+                
+                // Prénom
+                const prenomCell = document.createElement('td');
+                prenomCell.textContent = participant.prenom;
+                row.appendChild(prenomCell);
+                
+                // Entreprise
+                const entrepriseCell = document.createElement('td');
+                entrepriseCell.textContent = participant.entreprise;
+                entrepriseCell.style.color = 'var(--gray-text)';
+                row.appendChild(entrepriseCell);
+                
+                // Rôle
+                const roleCell = document.createElement('td');
+                roleCell.textContent = participant.role.toUpperCase();
+                roleCell.style.color = 'var(--orange)';
+                row.appendChild(roleCell);
+                
+                // Actions
+                const actionsCell = document.createElement('td');
+                const deleteBtn = document.createElement('button');
+                deleteBtn.textContent = 'Supprimer';
+                deleteBtn.className = 'delete-btn';
+                deleteBtn.addEventListener('click', () => deleteParticipant(participant.id));
+                actionsCell.appendChild(deleteBtn);
+                row.appendChild(actionsCell);
+                
+                tableBody.appendChild(row);
+            });
+        }
+
+        // Supprimer un participant
+        function deleteParticipant(id) {
+            if (!confirm("Supprimer ce participant ?")) return;
+            
+            const participants = JSON.parse(localStorage.getItem('sallcorp_participants'));
+            const filteredParticipants = participants.filter(p => p.id !== id);
+            localStorage.setItem('sallcorp_participants', JSON.stringify(filteredParticipants));
+            
+            loadParticipants();
+        }
+
+        // Télécharger le badge
+        function downloadBadge() {
+            if (!window.lastBadge) return;
+            
+            const badgeElement = document.getElementById('badgeElement');
+            
+            html2canvas(badgeElement, { 
+                scale: 2,
+                backgroundColor: '#000000'
+            }).then(canvas => {
+                const url = canvas.toDataURL('image/png');
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${window.lastBadge.id}.png`;
+                a.click();
+            });
+        }
+
+        // Exporter en CSV
+        function exportToCSV() {
+            const participants = JSON.parse(localStorage.getItem('sallcorp_participants'));
+            
+            if (participants.length === 0) {
+                alert("Aucun participant à exporter.");
+                return;
+            }
+            
+            // Créer l'en-tête CSV
+            let csvContent = "ID,Nom,Prénom,Entreprise,Rôle,Date d'inscription\n";
+            
+            // Ajouter chaque participant
+            participants.forEach(participant => {
+                const row = [
+                    participant.id,
+                    `"${participant.nom}"`,
+                    `"${participant.prenom}"`,
+                    `"${participant.entreprise}"`,
+                    participant.role,
+                    participant.date
+                ];
+                csvContent += row.join(',') + '\n';
+            });
+            
+            // Créer et télécharger le fichier
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'sallcorp_participants.csv';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
